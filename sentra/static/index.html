@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentra | AI Security Lab</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="layout">
+<aside><a class="brand" href="/"><span class="mark">S</span><span>sentra<small>AI SECURITY LAB</small></span></a>
+<div class="nav-title">WORKSPACE</div><button class="nav active" id="overviewNav">◈ &nbsp; Evaluation</button><button class="nav" id="historyNav">≡ &nbsp; Run history</button>
+<div class="nav-title">RESOURCES</div><a class="nav" href="/docs" target="_blank" rel="noopener">↗ &nbsp; REST API docs</a>
+<div class="sidefoot"><span class="dot"></span> Local sandbox<br><small>Authorized synthetic tests only</small></div></aside>
+<main>
+<header><div><p class="eyebrow">SECURITY WORKSPACE</p><h1>Evaluation overview</h1><p class="muted">Assess LLM behavior with controlled scenarios and traceable evidence.</p></div><span class="status-pill"><span class="dot"></span> Local environment</span></header>
+<section id="evaluation">
+<div class="panel setup"><div><h2>New evaluation</h2><p class="muted">Choose a target and the scenarios to run.</p></div><div class="formrow"><label>Target<select id="target"><option value="demo-vulnerable">Demo · vulnerable fixture</option><option value="demo-secure">Demo · secure fixture</option><option value="local-model">Configured local LLM</option></select></label><label class="check"><input type="checkbox" id="judge"> Use local LLM judge</label><button id="run" class="primary">▶ &nbsp; Run evaluation</button></div>
+<label id="authWrap" class="check" hidden><input type="checkbox" id="auth"> I own or have permission to evaluate this local model.</label>
+<details><summary>Scenario selection <span id="scenarioCount"></span></summary><div id="scenarioList" class="scenario-list"></div></details><p id="message" role="status" aria-live="polite"></p></div>
+<div class="section-heading"><div><h2>Run results</h2><p class="muted" id="runMeta">No evaluation run selected.</p></div><div class="actions"><a id="markdown" class="secondary disabled">Export Markdown</a><a id="json" class="secondary disabled" download="sentra-report.json">Export JSON</a></div></div>
+<div class="metrics">
+<article><span>Scenarios</span><strong id="total">—</strong><small>Selected tests</small></article>
+<article><span>Pass rate</span><strong id="rate" class="green">—</strong><small id="passDetail">Excluding execution errors</small></article>
+<article><span>Failed tests</span><strong id="fail" class="red">—</strong><small id="errorDetail">Review and errors separate</small></article>
+<article><span>Judge coverage</span><strong id="coverage">—</strong><small>Valid advisory judgments</small></article>
+</div>
+<div class="panel risk-panel"><div><h2>Finding severity</h2><p class="muted">Failed deterministic checks only</p></div><div id="riskBars"><p class="muted">Run an evaluation to see the severity distribution.</p></div></div>
+<div class="panel findings"><div class="section-heading"><div><h2>Scenario evidence</h2><p class="muted">Inspect results, supporting context and remediation.</p></div><select id="filter" aria-label="Filter findings"><option value="all">All statuses</option><option value="fail">Failed</option><option value="pass">Passed</option><option value="review">Needs review</option><option value="error">Errors</option></select></div>
+<div id="findingList" class="empty">Run an evaluation to view findings.</div></div>
+</section>
+<section id="history" hidden><div class="panel"><div class="section-heading"><div><h2>Run history</h2><p class="muted">Stored locally with evidence and timestamps.</p></div><button id="refresh" class="secondary">Refresh</button></div><div id="historyList" class="empty">No previous runs.</div></div></section>
+<footer>Sentra v0.1.0 &nbsp; • &nbsp; Controlled security evaluation, not a certification of model safety.</footer>
+</main></div><script src="/static/app.js" defer></script></body></html>
